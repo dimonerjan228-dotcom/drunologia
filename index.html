@@ -321,7 +321,7 @@ function route(){const h=location.hash.slice(1);document.querySelectorAll('nav a
  if(h.startsWith('case-'))casePage(h.slice(5));else({upgrade,contracts,inv,profile,admin}[h]||home)();scrollTo(0,0)}
 {const o=()=>{const e=$('#onl');if(e)e.textContent=(4200+Math.round(Math.sin(Date.now()/6e5)*600+Math.random()*80)).toLocaleString('ru')};o();setInterval(o,5000)}
 /* ===== АККАУНТЫ (Supabase) ===== */
-const SB_URL='__SB_URL__',SB_KEY='sb_publishable_5i2nZZyakiRFEeU6dNQDoQ_uCmp8FZL';
+const SB_URL='https://fjongodgxjzrooatsfqe.supabase.co',SB_KEY='sb_publishable_5i2nZZyakiRFEeU6dNQDoQ_uCmp8FZL';
 const sb=supabase.createClient(SB_URL,SB_KEY);let ME=null,syncT=null,ready=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mail=n=>'u'+[...new TextEncoder().encode(n.trim().toLowerCase())].map(b=>b.toString(16).padStart(2,'0')).join('')+'@drunologia.app';
