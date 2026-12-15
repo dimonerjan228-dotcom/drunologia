@@ -60,3 +60,8 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Новые проекты Supabase не выдают права на таблицы автоматически.
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant execute on function public.is_admin() to authenticated;
